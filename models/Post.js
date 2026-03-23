@@ -17,6 +17,14 @@ const PostSchema = new Schema(
   { timestamps: true }
 );
 
+// ── Indexes ───────────────────────────────────────────────────────────────────
+// slug already has unique:true (creates an index automatically)
+PostSchema.index({ status: 1, createdAt: -1 }); // list page: filter by status + sort by date
+PostSchema.index({ categories: 1 });             // filter by category
+PostSchema.index({ tags: 1 });                   // filter by tag
+PostSchema.index({ publishedAt: -1 });           // public blog: latest published first
+// ─────────────────────────────────────────────────────────────────────────────
+
 PostSchema.pre("validate", function () {
   if (!this.slug && this.title) {
     this.slug = this.title
